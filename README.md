@@ -19,6 +19,7 @@ the unimoc repository.
 | Application (firmware) | `apps/bms/`, portable code in `lib/battery/` |
 | Battery status message | `unimoc.cart.BatteryStatus.0.1` |
 | System plan | [unimoc `docs/system_plan.md`](https://github.com/Tecnologic/unimoc/blob/develop/docs/system_plan.md), sections 5.5 and 7.2 |
+| Cart (24 V) | [unimoc `docs/cart_mechanics_plan.md`](https://github.com/Tecnologic/unimoc/blob/develop/docs/cart_mechanics_plan.md), section 7 |
 
 **Status:** planning. Nothing is designed, built or measured. The plan is in
 [docs/design.md](docs/design.md).
@@ -29,7 +30,7 @@ Targets for the schematic, not results.
 
 | | Target | Why |
 |---|---|---|
-| Pack voltage | **18–44 V** | 6S LiPo under load (3.0 V/cell) up to a 36 V system while charging; 60 V parts as on Jacobi |
+| Pack voltage | **18–44 V**, the cart uses the **24 V class** (8S LiFePO4, 6S LiPo) | 6S LiPo under load (3.0 V/cell) up to a 36 V system while charging; 60 V parts as on Jacobi |
 | Cells | up to **12 in series**, more only with a second front end | 6S LiPo, 8S/12S LiFePO4, 10S Li-ion |
 | Pack current | **±180 A peak**, ~60 A continuous | four Jacobi drives, a 60C 3 Ah LiPo |
 | Chemistries | LiFePO4, LiPo/Li-ion; lead-acid without cell taps | one profile per pack, chosen by pack identification, never by voltage |

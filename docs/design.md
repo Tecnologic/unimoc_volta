@@ -38,11 +38,16 @@ the current limits and the DC-link thresholds of the drives.
 
 | Pack | Cells | Cell window | Pack window | Charge limit | Discharge |
 |---|---|---|---|---|---|
-| LiFePO4 50 Ah block | **8S or 12S, to confirm** | 2.5–3.65 V | 20–29.2 V (8S) / 30–43.8 V (12S) | ~0.5C = 25 A | pack BMS / cell limits |
+| LiFePO4 50 Ah block | **8S** (decided 2026-11-29) | 2.5–3.65 V | 20–29.2 V | ~0.5C = 25 A | pack BMS / cell limits |
 | 6S LiPo 3000 mAh 60C | 6S | 3.3–4.2 V (3.0 V hard) | 19.8–25.2 V | **1–2C = 3–6 A** (datasheet) | 60C = 180 A |
 | 10S Li-ion (system plan) | 10S | 3.0–4.2 V | 30–42 V | pack dependent | pack dependent |
 | 3 × 12 V lead-acid (system plan) | no cell taps | — | ~30–44 V | pack dependent | pack dependent |
 
+- **Decision 2026-11-29: the cart stays in the 24 V class** (8S LiFePO4,
+  6S LiPo; unimoc `docs/cart_mechanics_plan.md`). It is enough with the
+  4.00-6 tyres and the hoverboard motors; Jacobi could run 36 V (48 V with
+  80 V FETs), but that is too much for children. The 10S Li-ion and
+  lead-acid rows stay as options of the board, not of this cart.
 - The board covers **18–44 V** (60 V parts, as on Jacobi) and up to 12 cell
   taps.
 - A profile holds: cell count, chemistry, cell limits for charge stop, cut-off
@@ -78,22 +83,25 @@ control whenever the bridge is off (trip, start-up). Field weakening keeps it
 under control while the generator runs, but not after a trip (system plan
 7.2.3).
 
-Hoverboard motor, about 36 V line-to-line peak at 350 rpm (system plan 7.2.3),
-so about 0.10 V per motor rpm. Rider cadence 60–90 rpm, typically 75 rpm:
+Hoverboard motor: the factory flux (ψ ≈ 23 mWb, 15 pole pairs, unimoc
+`docs/cart_mechanics_plan.md` section 8) gives 25.6 V line-to-line peak at
+about 410 rpm, so about 0.062 V per motor rpm (system plan 7.2.3 assumes
+0.10 V/rpm; to measure). Rider cadence 60–90 rpm, typically 75 rpm:
 
 | Pack class | Lowest DC link | Gear ratio for E(90 rpm) below it | E at 75 rpm | Copper loss at 150 W (R ≈ 0.2 Ω, to measure) |
 |---|---|---|---|---|
-| 6S LiPo / 8S LiFePO4 | ~19.8 V | about **2:1** | ~16 V | ~12 % |
-| 10S / 12S, 36 V system | ~30 V (derate band) | about **3:1** (4–5:1 only without a battery, setpoint 38 V) | ~24 V | ~5 % |
+| 6S LiPo / 8S LiFePO4 (**this cart**) | ~19.8 V | about **3.4:1** (2:1 at 0.10 V/rpm) | ~16 V | ~12 % |
+| 10S / 12S, 36 V system (not this cart) | ~30 V (derate band) | about **5:1** (3:1 at 0.10 V/rpm) | ~24 V | ~5 % |
 
 The relative copper loss is about P × R / E², so a higher pack voltage gives
 the generator a better efficiency.
 
 Consequences:
 
-- **One voltage class per cart**, or a generator gear ratio per pack. A 6S
-  LiPo next to a 12S LiFePO4 block with a fixed ratio is not possible
-  without diode charging.
+- **One voltage class per cart**, or a generator gear ratio per pack. With
+  the 24 V class both packs of this cart (8S LiFePO4, 6S LiPo) share one
+  fixed ratio; the lower end is set by the LiPo (19.8 V) and the empty
+  LiFePO4 (20 V).
 - The DC-link thresholds of the drives (undervoltage derate and cut-off,
   system plan 7.2.1) and of the generator (setpoint, clamp, 7.2.3) belong to
   the pack profile, not to the board.
@@ -168,10 +176,9 @@ excitation module of system plan 5.2.1.
 
 ## 9. Open questions
 
-1. **Cell count of the LiFePO4 block:** 8S (24 V kart) or 12S (36 V system
-   plan). Decides the voltage class of the cart (section 4) and the gear
-   ratio of the generator.
-2. **One voltage class per cart or a ratio per pack** (section 4).
+1. ~~**Cell count of the LiFePO4 block**~~: 8S, 24 V class (2026-11-29).
+2. **Generator gear ratio:** measure ψ of the generator motor; 3.4:1 with the
+   factory value, 2:1 with the value of system plan 7.2.3.
 3. **How the drives get the pack-dependent thresholds:** register writes at
    pack detection, or a new minor version of `BatteryStatus`.
 4. **LiPo charge rate:** the datasheet value of the pack (1C, 2C or more).
