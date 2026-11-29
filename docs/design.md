@@ -40,7 +40,7 @@ the current limits and the DC-link thresholds of the drives.
 | Pack | Cells | Cell window | Pack window | Charge limit | Discharge |
 |---|---|---|---|---|---|
 | LiFePO4 32 Ah (own cells) | **8S** (decided 2026-11-29) | 2.5–3.65 V | 20–29.2 V | ~0.5C = 16 A | pack BMS / cell limits |
-| 6S LiPo 3000 mAh 60C | 6S | 3.3–4.2 V (3.0 V hard) | 19.8–25.2 V | **1–2C = 3–6 A** (datasheet) | 60C = 180 A |
+| 6S LiPo 3000 mAh 60C | 6S | 3.3–4.2 V (3.0 V hard) | 19.8–25.2 V | **5C = 15 A** (datasheet) | 60C = 180 A |
 | 10S Li-ion (system plan) | 10S | 3.0–4.2 V | 30–42 V | pack dependent | pack dependent |
 | 3 × 12 V lead-acid (system plan) | no cell taps | — | ~30–44 V | pack dependent | pack dependent |
 
@@ -52,9 +52,10 @@ the current limits and the DC-link thresholds of the drives.
 - The board covers **18–44 V** (60 V parts, as on Jacobi) and up to 12 cell
   taps.
 - **First tests on the 6S LiPo** (already there), before the LiFePO4 cells
-  are bought; until Volta exists it is charged on a hobby charger and the
-  drive thresholds are set for it (unimoc `docs/cart_mechanics_plan.md`
-  section 7).
+  are bought; until Volta exists there is no BMS on the cart: the LiPo is
+  charged on a hobby charger with balancer, and the undervoltage derating
+  of the Jacobi drives protects it (unimoc `docs/cart_mechanics_plan.md`
+  section 7). The LiFePO4 pack is only used with Volta.
 - A profile holds: cell count, chemistry, cell limits for charge stop, cut-off
   and hard cut-off, charge current over temperature, discharge current over
   state of charge, the open-circuit voltage curve for the state of charge, and
@@ -119,8 +120,10 @@ Consequences:
 With the 6S LiPo the charge current, not the discharge current, limits the
 cart:
 
-- 150 W of pedal power at 22 V is about 7 A, already 2C on the 3 Ah pack.
-- Regenerative braking with 1 kW would be about 45 A, 15C: not allowed.
+- 150 W of pedal power at 22 V is about 7 A, 2.3C: within the 5C of the
+  pack.
+- Regenerative braking with 1 kW would be about 45 A, 15C: three times the
+  5C (15 A) limit.
 
 So:
 
@@ -186,7 +189,7 @@ excitation module of system plan 5.2.1.
    factory value, 2:1 with the value of system plan 7.2.3.
 3. **How the drives get the pack-dependent thresholds:** register writes at
    pack detection, or a new minor version of `BatteryStatus`.
-4. **LiPo charge rate:** the datasheet value of the pack (1C, 2C or more).
+4. ~~**LiPo charge rate**~~: 5C, 15 A (2026-11-29).
 5. **Cell front end:** BQ76952, LTC6811/ADBMS6815 or another part.
 6. **Disconnect:** contactor or back-to-back MOSFETs; with MOSFETs the
    front end may drive them.
