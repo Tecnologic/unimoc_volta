@@ -41,7 +41,7 @@ Targets for the schematic, not results.
 The hardware design (schematics, layout, footprints, production data and the
 enclosure) is released under the CERN Open Hardware Licence Version 2 -
 Permissive (CERN-OHL-P-2.0), see [`LICENSE`](LICENSE). The firmware in the
-unimoc repository is GPL-3.0-or-later. Datasheets in `datasheets/` belong to
+unimoc repository is Apache-2.0. Datasheets in `datasheets/` belong to
 their manufacturers and are not covered.
 
 Use it, copy it, build it into your own product, commercial or not; you owe
