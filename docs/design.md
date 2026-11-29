@@ -25,7 +25,8 @@ Volta is one node on the cart's Cyphal/CAN-FD bus:
 
 New compared to system plan 5.5: **swappable packs**. The same cart runs on
 
-- the **large LiFePO4 block (50 Ah)** for normal electric driving, or
+- the **large LiFePO4 pack (8S, 32 Ah cells, ~820 Wh; cells not bought yet)**
+  for normal electric driving, or
 - a **6S LiPo (3000 mAh, 60C)** as a light buffer for the pedal generator
   (Drais): the cart is driven by the rider's power alone, the LiPo only
   covers the peaks (starting, short climbs) and takes the regenerative
@@ -38,7 +39,7 @@ the current limits and the DC-link thresholds of the drives.
 
 | Pack | Cells | Cell window | Pack window | Charge limit | Discharge |
 |---|---|---|---|---|---|
-| LiFePO4 50 Ah block | **8S** (decided 2026-11-29) | 2.5–3.65 V | 20–29.2 V | ~0.5C = 25 A | pack BMS / cell limits |
+| LiFePO4 32 Ah (own cells) | **8S** (decided 2026-11-29) | 2.5–3.65 V | 20–29.2 V | ~0.5C = 16 A | pack BMS / cell limits |
 | 6S LiPo 3000 mAh 60C | 6S | 3.3–4.2 V (3.0 V hard) | 19.8–25.2 V | **1–2C = 3–6 A** (datasheet) | 60C = 180 A |
 | 10S Li-ion (system plan) | 10S | 3.0–4.2 V | 30–42 V | pack dependent | pack dependent |
 | 3 × 12 V lead-acid (system plan) | no cell taps | — | ~30–44 V | pack dependent | pack dependent |
@@ -50,6 +51,10 @@ the current limits and the DC-link thresholds of the drives.
   lead-acid rows stay as options of the board, not of this cart.
 - The board covers **18–44 V** (60 V parts, as on Jacobi) and up to 12 cell
   taps.
+- **First tests on the 6S LiPo** (already there), before the LiFePO4 cells
+  are bought; until Volta exists it is charged on a hobby charger and the
+  drive thresholds are set for it (unimoc `docs/cart_mechanics_plan.md`
+  section 7).
 - A profile holds: cell count, chemistry, cell limits for charge stop, cut-off
   and hard cut-off, charge current over temperature, discharge current over
   state of charge, the open-circuit voltage curve for the state of charge, and
